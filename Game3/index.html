@@ -3,9 +3,26 @@
     <head>
         <title>Game</title>
         <script src="code.js" defer></script>
+        <style>
+            .box{
+                float: left;
+                width: 48%;
+                padding: 5px;
+            }
+            button{
+                height: 50px;
+                width: 100px;
+                color: white;
+                background-color: red;
+                margin-top: 50px;
+            }
+        </style>
     </head>
     <body>
-        <canvas id="notCanvas" height="400" width="400"></canvas>
+        <canvas class="box" id="notCanvas" height="400" width="400"></canvas>
         <p id="testing"></p>
+        <h1 class="box" id="Death Counter"></h1>
+        <h2 class="box" id="timer"></h2>
+        <button onclick="window.location.href=window.location.href" id="button">Try Again!</button>
     </body>
 </html>
