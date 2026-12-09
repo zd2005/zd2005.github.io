@@ -1,7 +1,7 @@
 let notCanvas = document.getElementById("notCanvas").getContext("2d")
 let x = 0
 let y = 0
-let d = 10
+let d = 5
 let walls = [] //spooky array
 let bullets = []
 let deltaBullet = 0
