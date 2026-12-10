@@ -1,7 +1,9 @@
 let notCanvas = document.getElementById("notCanvas").getContext("2d")
-let x = 0
-let y = 0
+let x = 20
+let y = 20
 let d = 5
+let deathSwitch = false
+let blowUpSpeed = 0
 let walls = [] //spooky array
 let bullets = []
 let deltaBullet = 0
@@ -25,16 +27,12 @@ function onkeydown(event_object){
     else if(event_object.key === "a"){isLeft = true}
     else if(event_object.key === "w"){isUp = true} 
     else if(event_object.key === "s"){isDown = true}
-    // else if(event_object.key === "ArrowUp"){speedUp = true}
-    // else if(event_object.key === "ArrowDown"){speedDown = true}
 }
 function onkeyup(event_object){
     if(event_object.key === "d"){isRight = false} 
     else if(event_object.key === "a"){isLeft = false}
     else if(event_object.key === "w"){isUp = false} 
     else if(event_object.key === "s"){isDown = false}
-    // else if(event_object.key === "ArrowUp"){speedUp = false}
-    // else if(event_object.key === "ArrowDown"){speedDown = false}
 }
 
 function startUp(){
@@ -59,11 +57,11 @@ function startUp(){
 
     //sadistic spikes cause I beat the game too fast
     //top
-    walls.push(250, 60, 5, 30)
-    walls.push(150, 60, 5, 30)
+    walls.push(250, 60, 5, 65)
+    walls.push(150, 60, 5, 65)
     //bottom
-    walls.push(250, 365, 5, 30)
-    walls.push(150, 365, 5, 30)
+    walls.push(250, 335, 5, 75)
+    walls.push(150, 335, 5, 75)
     //left
     walls.push(75, 150, 30, 5)
     walls.push(75, 300, 30, 5)
@@ -112,11 +110,24 @@ function updatePlayer(){
     if(d>30){d=30}
 }
 
+function blowUpPlayer(){
+    d = 0
+    let totalPoints = 10
+    notCanvas.fillStyle = "orange"
+    for(i = 0; i < totalPoints; i++){
+        ex = x-blowUpSpeed*Math.cos(i/totalPoints*2*Math.PI)
+        ey = y-blowUpSpeed*Math.sin(i/totalPoints*2*Math.PI)
+        notCanvas.fillRect(ex-5, ey-5, 5, 5)
+    }
+}
 function resetPlayer(){
     x = 20
     y = 20
     deathCounter++
+    deathSwitch = false
+    blowUpSpeed = 0
 }
+
 
 function drawObsitcals(){
     notCanvas.fillStyle = "blue"
@@ -133,7 +144,7 @@ function drawObsitcals(){
         if(loopNum == 4){
             notCanvas.fillRect(w1, w2, w3, w4)
             //spooky collision detections
-            if(x + 5 >= w1 && x + 5 <= w1 + w3 && y + 5 >= w2 && y + 5 <= w2 + w4){resetPlayer()}
+            if(x + 5 >= w1 && x + 5 <= w1 + w3 && y + 5 >= w2 && y + 5 <= w2 + w4){deathSwitch = true}
             //clearing variables
             w1 = 0; w2 = 0; w3 = 0; w4 = 0; loopNum = 0
         }
@@ -151,7 +162,7 @@ function drawObsitcals(){
                 b2 += deltaBullet
                 notCanvas.fillRect(b1, b2, b3, b4)
                 //collision detection
-                if(x + 5 >= b1 && x + 5 <= b1 + b3 && y + 5 >= b2 && y + 5 <= b2 + b4){resetPlayer()}
+                if(x + 5 >= b1 && x + 5 <= b1 + b3 && y + 5 >= b2 && y + 5 <= b2 + b4){deathSwitch = true}
                 //changing bullet direction
                 if(b2 >= 385){bulletSpeed = -bulletSpeed}
                 if(b2 <= 60){bulletSpeed = -bulletSpeed}
@@ -162,7 +173,7 @@ function drawObsitcals(){
             else if(b2 == 385){
                 b2 -= deltaBullet
                 notCanvas.fillRect(b1, b2, b3, b4)
-                if(x + 5 >= b1 && x + 5 <= b1 + b3 && y + 5 >= b2 && y + 5 <= b2 + b4){resetPlayer()}
+                if(x + 5 >= b1 && x + 5 <= b1 + b3 && y + 5 >= b2 && y + 5 <= b2 + b4){deathSwitch = true}
                 if(b2 >= 385){bulletSpeed = -bulletSpeed}
                 if(b2 <= 60){bulletSpeed = -bulletSpeed}
                 b1 = 0; b2 = 0; b3 = 0; b4 = 0; loopNum = 0
@@ -170,7 +181,7 @@ function drawObsitcals(){
             else if(b1 == 320){
                 b1 -= deltaBullet/1.37
                 notCanvas.fillRect(b1, b2, b3, b4)
-                if(x + 5 >= b1 && x + 5 <= b1 + b3 && y + 5 >= b2 && y + 5 <= b2 + b4){resetPlayer()}
+                if(x + 5 >= b1 && x + 5 <= b1 + b3 && y + 5 >= b2 && y + 5 <= b2 + b4){deathSwitch = true}
                 if(b2 >= 385){bulletSpeed = -bulletSpeed}
                 if(b2 <= 60){bulletSpeed = -bulletSpeed}
                 b1 = 0; b2 = 0; b3 = 0; b4 = 0; loopNum = 0
@@ -178,7 +189,7 @@ function drawObsitcals(){
             else if(b1 == 75){
                 b1 += deltaBullet/1.37
                 notCanvas.fillRect(b1, b2, b3, b4)
-                if(x + 5 >= b1 && x + 5 <= b1 + b3 && y + 5 >= b2 && y + 5 <= b2 + b4){resetPlayer()}
+                if(x + 5 >= b1 && x + 5 <= b1 + b3 && y + 5 >= b2 && y + 5 <= b2 + b4){deathSwitch = true}
                 if(b2 >= 385){bulletSpeed = -bulletSpeed}
                 if(b2 <= 60){bulletSpeed = -bulletSpeed}
                 b1 = 0; b2 = 0; b3 = 0; b4 = 0; loopNum = 0
@@ -208,10 +219,15 @@ function drawGoal(){
     updatePlayer()
     drawBackground()
     drawObsitcals()
-    drawPlayer()
+    if(deathSwitch == false){drawPlayer()}
+    else if(deathSwitch == true){
+        blowUpPlayer()
+        blowUpSpeed += 5
+        if(blowUpSpeed == 30){resetPlayer()}
+    }
     drawGoal()
     //counters everybodys favorite
-    document.getElementById("Death Counter").innerHTML = "Death Counter " + (deathCounter - 1)
+    document.getElementById("Death Counter").innerHTML = "Death Counter " + (deathCounter)
     document.getElementById("timer").innerHTML = "Timer! " + hour + ":" + minute + ":" + second + ":" + time
     time+=5
     if(time >= 100){second++; time = 0}
